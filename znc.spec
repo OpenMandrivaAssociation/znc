@@ -26,6 +26,7 @@ BuildRequires:	pkgconfig(openssl)
 %{_datadir}/%{name}/modules/*/files
 %{_datadir}/%{name}/webskins/*/tmpl/*tmpl
 %{_datadir}/%{name}/webskins/*/pub/*
+%{_datadir}/%{name}/translations/*
 %{_mandir}/man1/%{name}.1.*
 
 #-------------------------------------------------------------------------------
@@ -42,6 +43,7 @@ Development Files for ZNC - An IRC bouncer with many advanced features
 %{_bindir}/%{name}-buildmod
 %{_includedir}/%{name}/*.h
 %{_libdir}/pkgconfig/%{name}.pc
+%{_datadir}/%{name}/cmake/*.cmake
 %{_mandir}/man1/%{name}-buildmod.1.*
 
 #-------------------------------------------------------------------------------
