@@ -6,7 +6,7 @@ Release:	1
 Summary:	An IRC bouncer with many advanced features
 Group:		Networking/IRC
 License:	GPLv2+
-URL:		https://en.znc.in/wiki/ZNC
+URL:		https://wiki.znc.in/ZNC
 Source0:	https://znc.in/releases/%{name}-%{version}.tar.gz
 BuildRequires:	autoconf
 BuildRequires:	automake
