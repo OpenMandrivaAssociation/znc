@@ -8,6 +8,8 @@ Group:		Networking/IRC
 License:	GPLv2+
 URL:		https://wiki.znc.in/ZNC
 Source0:	https://znc.in/releases/%{name}-%{version}.tar.gz
+# X509_get_subject_name() returns const in OpenSSL 4.
+Patch0:		znc-1.10.2-openssl4-x509-name.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
@@ -52,6 +54,7 @@ to name a few.
 
 %prep
 %setup -q
+%patch 0 -p1
 
 %build
 %set_build_flags
