@@ -12,7 +12,9 @@ BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
+BuildRequires:	cmake
 BuildRequires:	make
+BuildRequires:	python
 BuildRequires:	pkgconfig(openssl)
 
 %files
@@ -52,7 +54,19 @@ to name a few.
 %setup -q
 
 %build
-%configure --disable-perl
+%set_build_flags
+# The configure script is a CMake wrapper and rejects rpm's extra
+# autoconf options (--disable-static, --target, --exec-prefix, ...).
+./configure \
+	--prefix=%{_prefix} \
+	--bindir=%{_bindir} \
+	--sbindir=%{_sbindir} \
+	--libdir=%{_libdir} \
+	--includedir=%{_includedir} \
+	--sysconfdir=%{_sysconfdir} \
+	--datadir=%{_datadir} \
+	--mandir=%{_mandir} \
+	--disable-perl
 %make_build
 
 %install
